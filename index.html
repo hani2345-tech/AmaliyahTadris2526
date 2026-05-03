@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pramuka 14th</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: url('fotoku.jpeg') no-repeat center center / cover;
+      color: #2d241c;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6b3f22, #b77a3d);
+      color: white;
+      padding: 28px 18px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    header h1 { font-size: 60px; margin-bottom: 8px; }
+
+    header p {
+      font-size: 45px;
+      overflow: hidden;
+      white-space: nowrap;
+      animation: jalan 20s linear infinite;
+    }
+
+    @keyframes jalan {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    main {
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 1024px) {
+      .menu { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .menu { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(236, 229, 229, 0.85);
+      border-radius: 24px;
+      padding: 26px 18px;
+      min-height: 240px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(73, 45, 24, 0.16);
+      border: 2px solid #ead8bf;
+      cursor: pointer;
+      transition: 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 35px rgba(73, 45, 24, 0.24);
+    }
+
+    .icon {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: #fff4df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      border: 2px dashed #c08a48;
+    }
+
+    .icon img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    .card h2 {
+      font-size: 21px;
+      color: #6b3f22;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #6d5c4d;
+    }
+
+    section.content {
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(73, 45, 24, 0.12);
+      display: none;
+    }
+
+    section.content.active { display: block; }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #fff;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>⚜️ DARUL FALAH SCOUT ⚜️</h1>
+    <p>“Prepared to practice, ready to conquer”</p>
+  </header>
+
+  <main>
+    <div class="menu">
+
+      <div class="card" onclick="showContent('kepramukaan')">
+        <div class="icon">
+          <img src="TUNAS.png">
+        </div>
+        <h2>SCOUT WITHIN</h2>
+        <p><a href="https://materi-lambang-gerakan-pramuka.blogspot.com/2026/02/materi-awal.html">Materi dasar pramuka</a></p>
+      </div>
+      
+      <div class="card" onclick="showContent('lambang')">
+        <div class="icon">
+          <img src="ksyafa.jpg">
+        </div>
+        <h2>BEYOND THE SYMBOL</h2>
+        <p><a href="https://materi-lambang-gerakan-pramuka.blogspot.com/2026/02/materi-lambang-wings.html">Identity Unlocked</a></p>
+      </div>
+
+      <div class="card" onclick="showContent('yel')">
+        <div class="icon">
+          <img src="game.jpg">
+        </div>
+        <h2>CLUTCHING</h2>
+        <p>Competitive play</p>
+      </div>
+
+    </div>
+   
+    <section id="kepramukaan" class="content active">
+      <h2>Kepramukaan</h2>
+      <ul>
+        <li>Melatih disiplin dan kerja sama</li>
+        <li>Belajar mandiri</li>
+        <li>Menjadi pribadi tangguh</li>
+      </ul>
+    </section>
+
+    <section id="lambang" class="content">
+      <h2>Lambang</h2>
+      <ul>
+        <li>Burung merpati bersayap sebagai simbol perdamaian</li>
+        <li>Perisai merah putih sebagai identitas pramuka</li>
+      </ul>
+    </section>
+
+    <section id="yel" class="content">
+      <h2>FUN GAME</h2>
+      <ul>
+         <li><a href="https://quiz.zep.us/id/play/3PYLqq">Enter the arena</a></li>
+        <li><a href="https://wordwall.net/play/112494/260/549">Speedrun</a></li>
+        <li><a href="https://wordwall.net/id/resource/112495607">Dominate the lobby</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    Dibuat untuk praktik pramuka
+  </footer>
+
+  <script>
+    function showContent(id) {
+      document.querySelectorAll('.content').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
